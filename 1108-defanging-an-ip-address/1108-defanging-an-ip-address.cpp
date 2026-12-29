@@ -1,18 +1,12 @@
 class Solution {
 public:
     string defangIPaddr(string address) {
-string temp="";
-        for(int i=0; i<address.length(); i++){
-            if(address[i]=='.'){
-                temp.push_back('[');
-                temp.push_back('.');
-                temp.push_back(']');
-
-            }
-            else{
-                temp.push_back(address[i]);
-            }
+    for (int i = 0; i < address.length(); i++) {
+        if (address[i] == '.') {
+            address.replace(i, 1, "[.]");
+            i += 2; // Skip past the newly added ".]" so we don't re-check the dot
         }
-        return temp;
     }
+    return address;
+}
 };
